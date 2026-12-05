@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "パイロット人生スロット 自動周回",
+  "version": "1.2.0",
+  "description": "名前と停止ラインを設定して「むずかしい」を自動周回。最終シンクロ率が設定値以上で停止します。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://eva-pilot-slot.pages.dev/*"
+      ],
+      "js": [
+        "runner.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}
