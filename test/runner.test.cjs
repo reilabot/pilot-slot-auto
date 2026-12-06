@@ -19,7 +19,7 @@ async function harness(saved={}) {
   function result(at,n,v,mode=hard){return advance(at,[button('again','#s5',retry,{innerText:n+'回目の人生\nシンクロ率（上位 100%）\n'+v})],mode);}
   return {start,stop,player,target,status,actions,writes,advance,first,result,button,get field(){return field}};
 }
-test('extension version, site scope and local storage only',()=>{assert.equal(manifest.version,'1.2.0');assert.deepEqual(manifest.permissions,['storage']);assert.deepEqual(manifest.content_scripts[0].matches,['https://eva-pilot-slot.pages.dev/*']);});
+test('extension version, site scope and local storage only',()=>{assert.equal(manifest.version,'1.2.1');assert.deepEqual(manifest.permissions,['storage']);assert.deepEqual(manifest.content_scripts[0].matches,['https://eva-pilot-slot.pages.dev/*']);});
 test('restores saved name, validates, persists and actually fills custom name',async()=>{
   const h=await harness({pilotSlotPlayerName:'前回'});
   assert.equal(h.player.value,'前回');assert.equal(h.start.disabled,false);
@@ -68,3 +68,16 @@ test('stop line persists; below and rejection retry; equality and above stop',as
   const high=await harness();high.player.value='別名';high.target.value='50';high.start.handle();high.first();high.result(20,1,'51%');assert.match(high.status.textContent,/達成.*51％/);
 });
 })();
+
+test('hard final 400% is recorded once and never retried at target 100',async()=>{
+  const h=await harness();h.player.value='Pilot';h.start.handle();h.first();
+  const before=h.actions.length;
+  h.advance(30,[h.button('again','#s5',retry,{innerText:'1回目の人生\nシンクロ率\n400.0%'})],hard);
+  assert.match(h.status.textContent,/達成.*400.*1周/);
+  assert.equal(h.actions.length,before);
+});
+test('out-of-range final values fail closed',async()=>{
+  const h=await harness();h.player.value='Pilot';h.start.handle();h.first();
+  const before=h.actions.length;h.result(30,1,'400.1%');
+  assert.match(h.status.textContent,/読み取れず停止/);assert.equal(h.actions.length,before);
+});

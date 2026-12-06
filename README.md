@@ -4,7 +4,7 @@
 
 ## ダウンロードとインストール（PC版 Brave / Chrome / Edge）
 
-1. GitHubで **Code → Download ZIP** を選び、ZIPを解凍します。[GitHub公式の案内](https://docs.github.com/ja/repositories/working-with-files/using-files/downloading-source-code-archives)
+1. [最新版の配布ZIP](https://github.com/reilabot/pilot-slot-auto/releases/latest)をダウンロードして解凍します。ソースから入れる場合は、GitHubで **Code → Download ZIP** を選びます。[GitHub公式の案内](https://docs.github.com/ja/repositories/working-with-files/using-files/downloading-source-code-archives)
 2. 拡張機能一覧を開きます。Brave: `brave://extensions/`、Chrome: `chrome://extensions/`、Edge: `edge://extensions/`。
 3. **デベロッパーモード**をオンにして **パッケージ化されていない拡張機能を読み込む**（Load unpacked）を押します。解凍した中の **`extension` フォルダー**（`manifest.json` が直接入っているフォルダー）を選びます。ZIP自体は選びません。
 4. 同じプロファイルに旧版があれば無効化し、ゲームを開き直すか再読み込みします。[Chrome公式の手順](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
@@ -13,7 +13,7 @@
 
 1. ゲームの最初の画面を開き、右上の「自動周回」パネルで **プレイヤー名**を入力します。空欄は不可で、ゲーム側の文字数上限に従います。安全のため `< > &`、半角の引用符・制御文字は使用できません。
 2. **停止する最終シンクロ率（％）**を0〜100の範囲で入力します。初期値は100、小数第1位まで入力できます。たとえば50.5なら、最終結果が50.5％以上で停止します。
-3. **自動周回を開始**を押すと、「むずかしい」で開始し、演出のスキップや「もう1回」を自動操作します。**結果画面の最終シンクロ率が設定値以上**になったときに停止します。途中の値や「上位○％」では停止しません。
+3. **自動周回を開始**を押すと、「むずかしい」で開始し、演出のスキップや「もう1回」を自動操作します。**結果画面の最終シンクロ率が設定値以上**になったときに停止します。途中の値や「上位○％」では停止しません。最終結果が400.0％の場合も、設定値以上として停止します。
 4. 手動で止めるには **停止**。名前を変更した場合は最初の画面または結果画面から再開してください。名前変更・ページ再読み込みで拡張機能の周回集計はリセットされます。
 
 ## 注意点

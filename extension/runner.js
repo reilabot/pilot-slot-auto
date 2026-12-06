@@ -11,7 +11,7 @@
   const tidy = s => (s ?? '').trim().replace(/\s+/g, ' ');
   const parseRate = s => {
     const m = tidy(s).match(RATE);
-    return m && Number(m[1]) <= 100 ? Number(m[1]) : null;
+    return m && Number(m[1]) <= 400 ? Number(m[1]) : null;
   };
   const host = document.createElement('rei-slot-runner');
   document.documentElement.append(host);
@@ -24,7 +24,7 @@
   input{font:inherit;padding:4px 6px;max-width:100%;box-sizing:border-box}
   button{cursor:pointer;font:inherit;margin:6px 4px 4px 0;padding:5px 10px}
   small{display:block;color:#d3ddf7} [role=status]{display:block;margin-top:4px}
-  </style><section aria-label="自動周回"><strong>自動周回</strong><small>むずかしい・設定した最終シンクロ率以上で停止｜v1.2.0</small>
+  </style><section aria-label="自動周回"><strong>自動周回</strong><small>むずかしい・設定した最終シンクロ率以上で停止｜v1.2.1</small>
   <label>プレイヤー名<input id="player" type="text" autocomplete="off" placeholder="例：パイロット" disabled></label>
   <label>停止する最終シンクロ率（％）<input id="target" type="number" min="0" max="100" step="0.1" value="100" disabled required></label>
   <button id="start" disabled>自動周回を開始</button><button id="stop" disabled>停止</button>
